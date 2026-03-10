@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafaela Omena de Souza</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin:0;
+        }
+
+        section{
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+
+            background: linear-gradient(120deg,#f4a261,#bde0fe,#bdb2ff);
+        }
+
+        h1{
+            margin-bottom:10px;
+        }
+
+        #counter{
+            font-size:6rem;
+            color:#222;
+        }
+
+        .buttons{
+            margin-top:30px;
+        }
+
+        button{
+            padding:12px 20px;
+            margin:10px;
+            font-size:16px;
+            border-radius:8px;
+            border:1px solid #444;
+            cursor:pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <section>
+
+        <h1>Counter</h1>
+
+        <span id="counter">0</span>
+
+        <div class="buttons">
+
+            <button id="decrease" class="btn">
+            <i class="fa-solid fa-circle-minus"></i> Decrease
+            </button>
+
+            <button id="reset" class="btn">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+
+            <button id="increase" class="btn">
+            <i class="fa-solid fa-circle-plus"></i> Increase
+            </button>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        // store counter value
+        let count = 0;
+
+        // select elements
+        const counter = document.getElementById("counter");
+        const buttons = document.querySelector(".buttons");
+
+        // event listener on container
+        buttons.addEventListener("click", (e) => {
+
+            // check if clicked element is a button
+            if (e.target.classList.contains("btn")) {
+
+                if (e.target.id === "increase") {
+                    count++;
+                }
+
+                else if (e.target.id === "decrease") {
+                    count--;
+                }
+
+                else if (e.target.id === "reset") {
+                    count = 0;
+                }
+
+                // update number
+                counter.innerText = count;
+
+                // change colour
+                if (count > 0) {
+                    counter.style.color = "green";
+                }
+
+                else if (count < 0) {
+                    counter.style.color = "red";
+                }
+
+                else {
+                    counter.style.color = "#222";
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
